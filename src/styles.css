@@ -101,6 +101,8 @@ h1 .w > span { display: inline-block; animation: up 0.9s cubic-bezier(0.2, 0.8, 
 .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -10px #a78bfa99; }
 .btn:hover::after { transform: translateX(120%); }
 .btn.alt { background: var(--bg); color: var(--ink); border-color: #6b67a0; }
+.dl { width: 18px; height: 18px; margin-right: 8px; flex: none; transition: transform 0.25s; }
+.btn:hover .dl { transform: translateY(2px); }
 .scroll-hint { position: absolute; left: 50%; bottom: 22px; width: 26px; height: 42px; border: 2px solid #6b67a0; border-radius: 14px; translate: -50% 0; }
 .scroll-hint span { position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--violet); animation: wheel 1.8s ease-in-out infinite; }
 @keyframes wheel { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
@@ -292,6 +294,9 @@ h1 .w > span { display: inline-block; animation: up 0.9s cubic-bezier(0.2, 0.8, 
 .mail { display: block; width: fit-content; max-width: 100%; font: 700 clamp(22px, 5.2vw, 60px)/1.2 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em; color: #0c0818; overflow-wrap: anywhere; margin-bottom: 28px; text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .con .btn { background: #0c0818; color: #fff; border-color: #0c0818; transition: transform 0.2s ease-out, box-shadow 0.25s; }
 .con :focus-visible { outline-color: #0c0818; }
+.con .btn.ghost { background: transparent; color: #0c0818; margin-left: 10px; }
+.con .btn.ghost::after { background: linear-gradient(110deg, transparent 30%, #ffffff88 50%, transparent 70%); }
+@media (max-width: 520px) { .con .btn.ghost { margin: 12px 0 0; } }
 .blob { position: absolute; width: 520px; height: 520px; border-radius: 50%; filter: blur(70px); opacity: 0.55; pointer-events: none; }
 .blob.a { background: #7ab0ff; right: -140px; top: -180px; animation: float 14s ease-in-out infinite; }
 .blob.b { background: #efc4ff; left: 30%; bottom: -320px; animation: float 18s ease-in-out infinite reverse; }

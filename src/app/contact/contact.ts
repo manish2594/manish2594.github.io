@@ -1,5 +1,5 @@
 import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
-import { EMAIL, PROFILES } from '../data';
+import { EMAIL, PROFILES, RESUME } from '../data';
 import { Motion } from '../shared/motion';
 import { Reveal } from '../shared/reveal';
 
@@ -27,6 +27,18 @@ import { Reveal } from '../shared/reveal';
         >
           {{ label() }}
         </button>
+        <a class="btn ghost" [href]="resume" download
+          ><svg class="dl" viewBox="0 0 20 20" aria-hidden="true">
+            <path
+              d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            /></svg
+          >Download resume</a
+        >
         <ul class="profiles" appReveal="240">
           @for (p of profiles; track p.label) {
             <li>
@@ -54,6 +66,7 @@ import { Reveal } from '../shared/reveal';
 export class Contact {
   readonly email = EMAIL;
   readonly profiles = PROFILES;
+  readonly resume = RESUME;
   readonly label = signal('Copy email');
   private btn = viewChild.required<ElementRef<HTMLButtonElement>>('btn');
   private motion = inject(Motion);
