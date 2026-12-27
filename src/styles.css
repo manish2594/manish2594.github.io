@@ -297,9 +297,20 @@ h1 .w > span { display: inline-block; animation: up 0.9s cubic-bezier(0.2, 0.8, 
 .blob.b { background: #efc4ff; left: 30%; bottom: -320px; animation: float 18s ease-in-out infinite reverse; }
 @keyframes float { 50% { transform: translate(-80px, 60px) scale(1.15); } }
 
+.profiles { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.profiles a { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 18px 0 20px; border-radius: 14px; background: #ffffff59; border: 1px solid #0c081833; color: #0c0818; text-decoration: none; transition: transform 0.25s, background 0.25s, box-shadow 0.25s; }
+.profiles a:hover { transform: translateY(-3px); background: #ffffff99; box-shadow: 0 14px 30px -16px #0c081899; }
+.pl { font: 700 18px 'Schibsted Grotesk', sans-serif; }
+.ph { color: #2a2150; font-size: 15px; }
+.arrow { width: 18px; height: 18px; transition: transform 0.25s; }
+.profiles a:hover .arrow { transform: translate(2px, -2px); }
+
 /* ---------- Footer ---------- */
 footer { background: var(--bg); padding: 26px var(--g); color: var(--mute); font-size: 15px; }
 footer .in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+footer .links { display: flex; gap: 18px; }
+footer a { color: var(--ink); text-decoration: none; }
+footer a:hover { color: var(--violet); }
 
 /* ---------- Reduced motion: everything holds still ---------- */
 @media (prefers-reduced-motion: reduce) {

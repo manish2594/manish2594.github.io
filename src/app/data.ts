@@ -185,3 +185,8 @@ export const HOBBIES: Hobby[] = [
 ];
 
 export const EMAIL = 'k.manish2501@gmail.com';
+
+export const PROFILES = [
+  { label: 'LinkedIn', handle: 'in/manish2594', href: 'https://www.linkedin.com/in/manish2594' },
+  { label: 'GitHub', handle: 'manish2594', href: 'https://github.com/manish2594' },
+];

@@ -1,5 +1,5 @@
 import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
-import { EMAIL } from '../data';
+import { EMAIL, PROFILES } from '../data';
 import { Motion } from '../shared/motion';
 import { Reveal } from '../shared/reveal';
 
@@ -13,8 +13,8 @@ import { Reveal } from '../shared/reveal';
       <div class="in">
         <h2 appReveal>Let’s talk</h2>
         <p appReveal="80">
-          I’m interested in technical lead, senior full stack and AI application roles. I’m open to remote work and
-          relocation.
+          I’m interested in technical lead, senior full stack and AI application roles. I’m open to
+          remote work and relocation.
         </p>
         <a class="mail" [href]="'mailto:' + email" appReveal="160">{{ email }}</a>
         <button
@@ -27,12 +27,33 @@ import { Reveal } from '../shared/reveal';
         >
           {{ label() }}
         </button>
+        <ul class="profiles" appReveal="240">
+          @for (p of profiles; track p.label) {
+            <li>
+              <a [href]="p.href" target="_blank" rel="noopener">
+                <span class="pl">{{ p.label }}</span>
+                <span class="ph">{{ p.handle }}</span>
+                <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true">
+                  <path
+                    d="M6 14 14 6M7 6h7v7"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </li>
+          }
+        </ul>
       </div>
     </section>
   `,
 })
 export class Contact {
   readonly email = EMAIL;
+  readonly profiles = PROFILES;
   readonly label = signal('Copy email');
   private btn = viewChild.required<ElementRef<HTMLButtonElement>>('btn');
   private motion = inject(Motion);
