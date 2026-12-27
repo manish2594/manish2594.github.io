@@ -32,19 +32,42 @@ export interface Hobby {
   note: string;
 }
 
-export interface Fact {
-  value: number;
-  from?: number;
-  prefix?: string;
-  suffix: string;
+export interface Stat {
+  /** A number to count up to, or fixed text when there is nothing to count. */
+  value?: number;
+  big?: string;
+  suffix?: string;
   label: string;
+  text: string;
 }
 
-export const FACTS: Fact[] = [
-  { value: 10, suffix: ' years', label: 'building web apps' },
-  { value: 7, suffix: ' engineers', label: 'on my current team' },
-  { value: 22, from: 2, prefix: 'Angular 2–', suffix: '', label: 'across my career' },
-  { value: 4, suffix: ' industries', label: 'from health to telecom' },
+export const STATS: Stat[] = [
+  { value: 10, suffix: '+', label: 'years', text: 'Building web apps for healthcare, banking, telecom and e-commerce.' },
+  { big: 'Angular 2+', label: 'every version', text: 'From Angular 2 to today’s signals, SSR and micro frontends.' },
+  { big: 'Node · Python', label: 'on the backend', text: 'Node.js and Express, Python and FastAPI, REST APIs on AWS.' },
+  { value: 7, label: 'engineers', text: 'Leading the team today, from technical design to delivery.' },
+];
+
+/** The scrolling stack ticker. Each item is tagged with the layer it belongs to. */
+export const STACK: { name: string; layer: 'ui' | 'api' | 'ai' | 'data' }[] = [
+  { name: 'Angular 2+', layer: 'ui' },
+  { name: 'TypeScript', layer: 'ui' },
+  { name: 'RxJS', layer: 'ui' },
+  { name: 'NgRx', layer: 'ui' },
+  { name: 'Signals', layer: 'ui' },
+  { name: 'Micro frontends', layer: 'ui' },
+  { name: 'Node.js', layer: 'api' },
+  { name: 'Express', layer: 'api' },
+  { name: 'Python', layer: 'api' },
+  { name: 'FastAPI', layer: 'api' },
+  { name: 'REST APIs', layer: 'api' },
+  { name: 'LangGraph', layer: 'ai' },
+  { name: 'RAG', layer: 'ai' },
+  { name: 'AI agents', layer: 'ai' },
+  { name: 'AWS', layer: 'data' },
+  { name: 'MySQL', layer: 'data' },
+  { name: 'MongoDB', layer: 'data' },
+  { name: 'Jest', layer: 'data' },
 ];
 
 export const PROJECTS: Project[] = [
